@@ -1,0 +1,14 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "phpgui",
+      "type": "shell",
+      "command": "docker build -t applejuicenetz/phpaj:dev --target dev -f Dockerfile . && docker run --rm --name phpgui --env-file .env -p 9999:80 -p 9998:443 -v \"${workspaceFolder}:/var/www/html/\" applejuicenetz/phpaj:dev",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ]
+}
